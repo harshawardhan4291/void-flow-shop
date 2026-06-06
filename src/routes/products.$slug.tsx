@@ -124,7 +124,7 @@ function ProductPage() {
                     <div className="pb-6 text-xs text-muted-foreground">
                       {sec.id === "specs" && (
                         <dl className="space-y-2">
-                          {product.specs.map((s) => (
+                          {product.specs.map((s: { label: string; value: string }) => (
                             <div key={s.label} className="flex justify-between gap-4">
                               <dt className="font-mono uppercase tracking-wider">{s.label}</dt>
                               <dd className="text-right">{s.value}</dd>
