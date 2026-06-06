@@ -95,6 +95,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "VØID — Strength in Silence" },
+      { name: "description", content: "Elevate E-Commerce is a minimalist online store for premium sports apparel and equipment." },
+      { property: "og:description", content: "Elevate E-Commerce is a minimalist online store for premium sports apparel and equipment." },
+      { name: "twitter:description", content: "Elevate E-Commerce is a minimalist online store for premium sports apparel and equipment." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/85a07ba2-433a-45ea-bac9-540296b55e02/id-preview-22c01f58--87503232-eb25-4922-973a-1bd915a519a1.lovable.app-1780731038752.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/85a07ba2-433a-45ea-bac9-540296b55e02/id-preview-22c01f58--87503232-eb25-4922-973a-1bd915a519a1.lovable.app-1780731038752.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
