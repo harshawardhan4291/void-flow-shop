@@ -31,12 +31,12 @@ function Home() {
       <section className="relative flex h-[90vh] items-center overflow-hidden border-b border-border">
         <img
           src={heroImg}
-          alt=""
+          alt="Elite athlete in VØID performance gear"
           width={1920}
           height={1080}
-          className="absolute inset-0 z-0 h-full w-full object-cover opacity-60"
+          className="absolute inset-0 z-0 h-full w-full object-cover object-right opacity-90"
         />
-        <div className="absolute inset-0 z-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 z-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
         <div className="container relative z-10 mx-auto max-w-5xl px-6">
           <div className="max-w-2xl">
             <span className="animate-reveal mb-4 block font-mono text-[10px] tracking-[0.3em] text-accent">
