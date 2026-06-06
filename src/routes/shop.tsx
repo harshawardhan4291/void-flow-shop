@@ -53,7 +53,7 @@ function ShopPage() {
   const [level, setLevel] = useState<string | undefined>(initial.level);
   const [activity, setActivity] = useState<string | undefined>(initial.activity);
   const [equipment, setEquipment] = useState<string | undefined>(initial.equipment);
-  const [maxPrice, setMaxPrice] = useState(150);
+  const [maxPrice, setMaxPrice] = useState(250);
 
   const filtered = useMemo(
     () =>
@@ -105,8 +105,8 @@ function ShopPage() {
             </h3>
             <input
               type="range"
-              min={45}
-              max={150}
+              min={35}
+              max={250}
               step={5}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
