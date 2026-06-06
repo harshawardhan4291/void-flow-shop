@@ -1,25 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { PRODUCTS, type Product } from "@/lib/products";
+import { PRODUCTS, type Activity, type Equipment } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+
+const ACTIVITIES: readonly Activity[] = ["Marathon", "Running", "Trail", "Gym", "Casual"] as const;
+const LEVELS = ["Beginner", "Advanced"] as const;
+const EQUIPMENT: readonly Equipment[] = [
+  "T-Shirts",
+  "Shorts",
+  "Shoes",
+  "Bottles",
+  "Grips",
+  "Straps",
+  "Socks",
+] as const;
 
 type SearchParams = {
   level?: "Beginner" | "Advanced";
-  activity?: "Endurance" | "Strength" | "Mobility";
-  equipment?: Product["equipment"];
+  activity?: Activity;
+  equipment?: Equipment;
 };
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): SearchParams => ({
     level: s.level === "Beginner" || s.level === "Advanced" ? s.level : undefined,
-    activity:
-      s.activity === "Endurance" || s.activity === "Strength" || s.activity === "Mobility"
-        ? s.activity
-        : undefined,
-    equipment:
-      s.equipment === "Apparel" || s.equipment === "Equipment" || s.equipment === "Accessory"
-        ? s.equipment
-        : undefined,
+    activity: (ACTIVITIES as readonly string[]).includes(s.activity as string)
+      ? (s.activity as Activity)
+      : undefined,
+    equipment: (EQUIPMENT as readonly string[]).includes(s.equipment as string)
+      ? (s.equipment as Equipment)
+      : undefined,
   }),
   head: () => ({
     meta: [
@@ -38,16 +48,12 @@ export const Route = createFileRoute("/shop")({
   component: ShopPage,
 });
 
-const ACTIVITIES = ["Endurance", "Strength", "Mobility"] as const;
-const LEVELS = ["Beginner", "Advanced"] as const;
-const EQUIPMENT = ["Apparel", "Equipment", "Accessory"] as const;
-
 function ShopPage() {
   const initial = Route.useSearch();
   const [level, setLevel] = useState<string | undefined>(initial.level);
   const [activity, setActivity] = useState<string | undefined>(initial.activity);
   const [equipment, setEquipment] = useState<string | undefined>(initial.equipment);
-  const [maxPrice, setMaxPrice] = useState(150);
+  const [maxPrice, setMaxPrice] = useState(250);
 
   const filtered = useMemo(
     () =>
@@ -99,8 +105,8 @@ function ShopPage() {
             </h3>
             <input
               type="range"
-              min={45}
-              max={150}
+              min={35}
+              max={250}
               step={5}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
@@ -112,7 +118,7 @@ function ShopPage() {
               setLevel(undefined);
               setActivity(undefined);
               setEquipment(undefined);
-              setMaxPrice(150);
+              setMaxPrice(250);
             }}
             className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-accent"
           >
