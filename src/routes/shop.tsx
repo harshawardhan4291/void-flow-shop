@@ -118,7 +118,7 @@ function ShopPage() {
               setLevel(undefined);
               setActivity(undefined);
               setEquipment(undefined);
-              setMaxPrice(150);
+              setMaxPrice(250);
             }}
             className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-accent"
           >
